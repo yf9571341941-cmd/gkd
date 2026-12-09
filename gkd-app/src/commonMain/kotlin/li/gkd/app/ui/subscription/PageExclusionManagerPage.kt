@@ -51,16 +51,28 @@ fun PageExclusionManagerPage() {
                 },
                 title = { Text("排除页面管理") },
                 actions = {
-                    TextButton(
-                        enabled = visible.isNotEmpty(),
-                        onClick = {
-                            vm.scope.launchUi {
-                                runCatching { vm.restoreAll(visible) }
-                                    .onSuccess { ToastUtils.show("已处理筛选结果中的 ${visible.size} 条记录") }
-                                    .onFailure { ToastUtils.show("恢复中断：${it.message ?: "配置已变化"}") }
-                            }
-                        },
-                    ) { Text("恢复筛选结果") }
+                    Row {
+                        TextButton(
+                            enabled = visible.isNotEmpty(),
+                            onClick = {
+                                vm.scope.launchUi {
+                                    runCatching { vm.restoreAll(visible) }
+                                        .onSuccess { ToastUtils.show("已处理筛选结果中的 ${visible.size} 条记录") }
+                                        .onFailure { ToastUtils.show("恢复中断：${it.message ?: "配置已变化"}") }
+                                }
+                            },
+                        ) { Text("恢复筛选结果") }
+                        TextButton(
+                            enabled = records.isNotEmpty(),
+                            onClick = {
+                                vm.scope.launchUi {
+                                    runCatching { vm.restoreAll(records) }
+                                        .onSuccess { ToastUtils.show("已处理全部 ${records.size} 条记录") }
+                                        .onFailure { ToastUtils.show("恢复中断：${it.message ?: "配置已变化"}") }
+                                }
+                            },
+                        ) { Text("全部恢复") }
+                    }
                 },
             )
         },
