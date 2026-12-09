@@ -24,6 +24,7 @@ import li.gkd.app.ui.subscription.SubsLinkDialogState
 import li.gkd.app.ui.subscription.SubsSheetState
 import li.gkd.app.ui.update.UpdateStatus
 import li.gkd.app.ui.upload.GithubUploadState
+import li.gkd.app.ui.upload.GithubAppSnapshotUploadState
 
 class MainViewModel(val permissions: PermissionRequester) : BaseViewModel() {
     companion object {
@@ -75,6 +76,8 @@ class MainViewModel(val permissions: PermissionRequester) : BaseViewModel() {
             scope = scope,
             navigator = navigator,
         )
+
+    val githubAppSnapshotUpload = GithubAppSnapshotUploadState(scope, navigator)
 
     val shareLog =
         ShareLogState(
