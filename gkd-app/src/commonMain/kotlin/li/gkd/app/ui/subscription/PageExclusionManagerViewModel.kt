@@ -83,7 +83,20 @@ class PageExclusionManagerViewModel : BaseViewModel() {
         )
     }
 
-    suspend fun restoreAll(items: List<PageExclusionRecord>) {
-        items.forEach { restore(it) }
+    suspend fun restoreAll(items: List<PageExclusionRecord>): RestoreSummary {
+        var restored = 0
+        var failed = 0
+        items.forEach { item ->
+            try {
+                restore(item)
+                restored++
+            } catch (_: Exception) {
+                failed++
+            }
+        }
+        return RestoreSummary(restored, failed)
     }
 }
+
+
+data class RestoreSummary(val restored: Int, val failed: Int)
