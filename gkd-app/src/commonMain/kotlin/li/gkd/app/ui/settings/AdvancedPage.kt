@@ -46,6 +46,7 @@ import li.gkd.app.ui.navigation.DebugSettingsRoute
 import li.gkd.app.ui.navigation.ExternalCallsRoute
 import li.gkd.app.ui.navigation.MatchDebugRoute
 import li.gkd.app.ui.navigation.QuickSettingsTilesRoute
+import li.gkd.app.ui.navigation.PageExclusionManagerRoute
 import li.gkd.app.ui.navigation.SnapshotPageRoute
 import li.gkd.app.ui.navigation.SnapshotSettingsRoute
 import li.gkd.app.ui.platform.LocalUiHost
@@ -182,6 +183,11 @@ fun AdvancedPage(
                 },
             )
             AdvancedSectionTitle(stringResource(Res.string.integration_tools_title))
+            GkSettingItem(
+                title = "排除页面管理",
+                subtitle = "跨订阅查看、搜索并恢复页面排除记录",
+                onClick = { mainVm.navigator.navigate(PageExclusionManagerRoute) },
+            )
             GkSettingItem(
                 title = stringResource(Res.string.quick_settings_tiles_title),
                 onClick = { mainVm.navigator.navigate(QuickSettingsTilesRoute) },
