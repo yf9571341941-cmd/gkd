@@ -79,7 +79,12 @@ class GithubAppSnapshotUploadState(
             val failures = mutableListOf<Pair<String, String>>()
             try {
                 val deviceFlow = GithubAppDeviceFlow()
-                val storedToken = GithubAppTokenStore.load()
+                val storedToken = try {
+                    GithubAppTokenStore.load()
+                } catch (_: Exception) {
+                    GithubAppTokenStore.clear()
+                    null
+                }
                 var token: GithubUserToken
                 if (storedToken == null) {
                     val authorization = deviceFlow.requestDeviceCode()
