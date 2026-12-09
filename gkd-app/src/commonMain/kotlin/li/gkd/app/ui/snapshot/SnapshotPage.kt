@@ -75,6 +75,7 @@ import li.gkd.app.app.AppInfoRepository
 import li.gkd.app.model.date
 import li.gkd.app.model.findOption
 import li.gkd.app.network.AppLinks
+import li.gkd.app.network.GithubAppConfig
 import li.gkd.app.resources.*
 import li.gkd.app.settings.SettingsRepository
 import li.gkd.app.snapshot.SnapshotDisplayMode
@@ -150,7 +151,7 @@ fun SnapshotPage() {
     val pendingUploads = selectedSnapshots.filter { it.githubRepoPath == null }
     fun showLinks(targets: List<Snapshot>) {
         val links = targets.mapNotNull { snapshot ->
-            snapshot.githubRepoHtmlUrl ?: snapshot.githubRepoPath?.let { "https://github.com/yf9571341941-cmd/GKD-Snapshot-Private/blob/HEAD/$it" } ?: snapshot.githubAssetId?.let { AppLinks.snapshot(it) }
+            snapshot.githubRepoHtmlUrl ?: snapshot.githubRepoPath?.let { "https://github.com/${GithubAppConfig.PRIVATE_OWNER}/${GithubAppConfig.PRIVATE_SNAPSHOT_REPOSITORY}/blob/HEAD/$it" } ?: snapshot.githubAssetId?.let { AppLinks.snapshot(it) }
         }
         if (links.isNotEmpty()) mainVm.textDialog.showText(links.joinToString("\n"))
     }
