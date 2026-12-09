@@ -55,6 +55,7 @@ actual object GithubAppTokenStore {
         } finally {
             temporary.delete()
         }
+        Unit
     }
 
     actual suspend fun clear() = withContext(Dispatchers.IO) {
