@@ -146,8 +146,8 @@ fun SnapshotPage() {
     val allIds = remember(snapshots) { snapshots.mapTo(mutableSetOf()) { it.id } }
     val selectedIds = selectionSnapshot.selectedKeys intersect allIds
     val selectedSnapshots = displayedSnapshots.filter { it.id in selectedIds }
-    val hasUnlinkedSnapshots = remember(snapshots) { snapshots.any { it.githubAssetId == null && it.githubRepoPath == null } }
-    val pendingUploads = selectedSnapshots.filter { it.githubAssetId == null && it.githubRepoPath == null }
+    val hasUnlinkedSnapshots = remember(snapshots) { snapshots.any { it.githubRepoPath == null } }
+    val pendingUploads = selectedSnapshots.filter { it.githubRepoPath == null }
     fun showLinks(targets: List<Snapshot>) {
         val links = targets.mapNotNull { snapshot ->
             snapshot.githubRepoHtmlUrl ?: snapshot.githubAssetId?.let { AppLinks.snapshot(it) }
@@ -330,7 +330,7 @@ fun SnapshotPage() {
                                 onClick = {
                                     val targets = selectedSnapshots
                                     val targetIds = targets.map { it.id }
-                                    val pending = targets.filter { it.githubAssetId == null && it.githubRepoPath == null }
+                                    val pending = targets.filter { it.githubRepoPath == null }
                                     if (pending.isEmpty()) {
                                         showLinks(targets)
                                     } else {
