@@ -19,7 +19,7 @@ import kotlinx.serialization.Serializable
  * Never put a client secret or a user's password in the Android application.
  */
 class GithubAppDeviceFlow(
-    private val clientId: String,
+    private val clientId: String = GithubAppConfig.CLIENT_ID,
 ) {
     init {
         require(clientId.isNotBlank()) { "GitHub App Client ID is not configured" }
