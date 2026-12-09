@@ -24,6 +24,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import li.gkd.app.error.displayMessage
+import li.gkd.app.network.GithubAppConfig
 import li.gkd.app.network.GithubAppDeviceFlow
 import li.gkd.app.network.GithubAppTokenStore
 import li.gkd.app.network.GithubDeviceAuthorization
@@ -108,7 +109,12 @@ class GithubAppSnapshotUploadState(
                         val result = try {
                             service.upload(token.accessToken, archiveName, bytes)
                         } catch (_: GithubSnapshotUnauthorizedException) {
-                            token = deviceFlow.refresh(token)
+                            token = try {
+                                deviceFlow.refresh(token)
+                            } catch (refreshError: Exception) {
+                                GithubAppTokenStore.clear()
+                                throw refreshError
+                            }
                             GithubAppTokenStore.save(token)
                             service.upload(token.accessToken, archiveName, bytes)
                         }
@@ -123,7 +129,7 @@ class GithubAppSnapshotUploadState(
                         ) {
                             throw IOException("快照在上传期间发生变化，已上传文件但未关联到本地记录")
                         }
-                        links += result.htmlUrl ?: result.path
+                        links += result.htmlUrl ?: "https://github.com/${GithubAppConfig.PRIVATE_OWNER}/${GithubAppConfig.PRIVATE_SNAPSHOT_REPOSITORY}/blob/HEAD/${result.path}"
                     } finally {
                         SnapshotStore.deleteArchive(archive.file)
                     }
