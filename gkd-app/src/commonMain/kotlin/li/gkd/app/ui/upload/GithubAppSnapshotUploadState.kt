@@ -71,7 +71,7 @@ class GithubAppSnapshotUploadState(
         snapshots: List<Snapshot>,
         onFinished: (() -> Unit)? = null,
     ): Boolean {
-        if (snapshots.isEmpty() || uploadJob?.isActive == true || dialog.value != null) return false
+        if (snapshots.isEmpty() || uploadJob != null || dialog.value != null) return false
         finishedCallback = onFinished
         uploadJob = scope.launch {
             val links = mutableListOf<String>()
@@ -137,7 +137,6 @@ class GithubAppSnapshotUploadState(
                 dialog.value = GithubAppSnapshotUploadDialog.Finished(links, failures)
             } finally {
                 uploadJob = null
-                if (dialog.value == null) onFinished?.invoke()
             }
         }
         return true
@@ -145,7 +144,6 @@ class GithubAppSnapshotUploadState(
 
     private fun cancel() {
         uploadJob?.cancel()
-        uploadJob = null
         dialog.value = null
     }
 
