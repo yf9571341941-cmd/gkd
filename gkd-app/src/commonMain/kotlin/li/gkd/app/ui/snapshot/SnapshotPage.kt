@@ -150,7 +150,7 @@ fun SnapshotPage() {
     val pendingUploads = selectedSnapshots.filter { it.githubRepoPath == null }
     fun showLinks(targets: List<Snapshot>) {
         val links = targets.mapNotNull { snapshot ->
-            snapshot.githubRepoHtmlUrl ?: snapshot.githubAssetId?.let { AppLinks.snapshot(it) }
+            snapshot.githubRepoHtmlUrl ?: snapshot.githubRepoPath?.let { "https://github.com/yf9571341941-cmd/GKD-Snapshot-Private/blob/HEAD/$it" } ?: snapshot.githubAssetId?.let { AppLinks.snapshot(it) }
         }
         if (links.isNotEmpty()) mainVm.textDialog.showText(links.joinToString("\n"))
     }
