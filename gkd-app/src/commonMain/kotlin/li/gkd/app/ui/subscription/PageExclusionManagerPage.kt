@@ -56,8 +56,8 @@ fun PageExclusionManagerPage() {
                         onClick = {
                             vm.scope.launchUi {
                                 runCatching { vm.restoreAll(visible) }
-                                    .onSuccess { ToastUtils.show("已处理筛选结果中的 \${visible.size} 条记录") }
-                                    .onFailure { ToastUtils.show("恢复中断：\${it.message ?: "配置已变化"}") }
+                                    .onSuccess { ToastUtils.show("已处理筛选结果中的 ${visible.size} 条记录") }
+                                    .onFailure { ToastUtils.show("恢复中断：${it.message ?: "配置已变化"}") }
                             }
                         },
                     ) { Text("恢复筛选结果") }
@@ -76,9 +76,9 @@ fun PageExclusionManagerPage() {
                 singleLine = true,
                 label = { Text("搜索应用、页面、规则组或订阅") },
             )
-            Text("共 \${records.size} 条排除记录")
+            Text("共 ${records.size} 条排除记录")
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(visible, key = { "\${it.subscription.id}:\${it.target}:\${it.appId}/\${it.activityId}" }) { item ->
+                items(visible, key = { "${it.subscription.id}:${it.target}:${it.appId}/${it.activityId}" }) { item ->
                     Column(
                         Modifier.fillMaxWidth().padding(vertical = 8.dp),
                         verticalArrangement = Arrangement.spacedBy(3.dp),
@@ -86,7 +86,7 @@ fun PageExclusionManagerPage() {
                         Text(item.appName, style = MaterialTheme.typography.titleMedium)
                         Text(item.activityId, style = MaterialTheme.typography.bodyMedium)
                         Text(
-                            "\${item.subscription.name} · \${item.groupName}",
+                            "${item.subscription.name} · ${item.groupName}",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -95,7 +95,7 @@ fun PageExclusionManagerPage() {
                                 vm.scope.launchUi {
                                     runCatching { vm.restore(item) }
                                         .onSuccess { ToastUtils.show("已恢复该页面排除") }
-                                        .onFailure { ToastUtils.show("恢复失败：\${it.message ?: "配置已变化"}") }
+                                        .onFailure { ToastUtils.show("恢复失败：${it.message ?: "配置已变化"}") }
                                 }
                             }) { Text("恢复") }
                         }
