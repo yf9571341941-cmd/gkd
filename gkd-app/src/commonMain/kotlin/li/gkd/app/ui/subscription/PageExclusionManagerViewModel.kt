@@ -8,6 +8,7 @@ import li.gkd.app.subscription.SubscriptionRepository
 import li.gkd.app.ui.state.BaseViewModel
 import li.gkd.db.SubscriptionConfigStore
 
+// Each record retains its originating subscription and rule-group target for safe restoration.
 data class PageExclusionRecord(
     val subscription: RawSubscription,
     val target: RuleGroupTarget,
