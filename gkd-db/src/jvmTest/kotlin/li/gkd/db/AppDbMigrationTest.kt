@@ -76,12 +76,12 @@ class AppDbMigrationTest {
     }
 
     @Test
-    fun everyExportedSchemaMigratesToVersion19() = runBlocking {
+    fun everyExportedSchemaMigratesToVersion20() = runBlocking {
         // Protects the persisted schema compatibility contract for every released version.
-        for (startVersion in 1 until 19) {
+        for (startVersion in 1 until 20) {
             val helper = migrationHelper("all-migrations-$startVersion.db")
             helper.createDatabase(startVersion).close()
-            helper.runMigrationsAndValidate(19, listOf(Migration14To15)).close()
+            helper.runMigrationsAndValidate(20, listOf(Migration14To15)).close()
         }
     }
 
