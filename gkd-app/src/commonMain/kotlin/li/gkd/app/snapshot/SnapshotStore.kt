@@ -90,6 +90,22 @@ object SnapshotStore {
         }
     }
 
+    suspend fun markPrivateRepoUploaded(
+        snapshotId: Long,
+        path: String,
+        sha: String?,
+        htmlUrl: String?,
+        screenshotModifiedAt: Long,
+    ): Boolean = withMigratedFiles {
+        withContext(Dispatchers.IO) {
+            val screenshot = fileLayout.committed(snapshotId).screenshotFile
+            if (!screenshot.isFile || screenshot.lastModified() != screenshotModifiedAt) {
+                return@withContext false
+            }
+            Db.snapshotDao.markPrivateRepoUploaded(snapshotId, path, sha, htmlUrl) > 0
+        }
+    }
+
     suspend fun getMinSnapshot(id: Long): JsonObject = withMigratedFiles {
         val files = fileLayout.committed(id)
         val cachedText =
@@ -167,6 +183,7 @@ object SnapshotStore {
                                 StandardCopyOption.REPLACE_EXISTING,
                             )
                             Db.snapshotDao.deleteGithubAssetId(snapshot.id)
+                            Db.snapshotDao.clearPrivateRepoUpload(snapshot.id)
                         } catch (e: Throwable) {
                             files.webpFile.delete()
                             restoreReplacement(files.webpFile, previous, e)
