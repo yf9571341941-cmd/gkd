@@ -105,7 +105,7 @@ class GithubAppSnapshotUploadState(
                     val archive = SnapshotStore.createUploadArchive(snapshot.id)
                     try {
                         val bytes = withContext(Dispatchers.IO) { archive.file.readBytes() }
-                        val archiveName = "snapshot-${snapshot.id}-${archive.screenshotModifiedAt}.zip"
+                        val archiveName = "snapshot-${snapshot.id}-${archive.screenshotModifiedAt}-${System.currentTimeMillis()}.zip"
                         val result = try {
                             service.upload(token.accessToken, archiveName, bytes)
                         } catch (_: GithubSnapshotUnauthorizedException) {
