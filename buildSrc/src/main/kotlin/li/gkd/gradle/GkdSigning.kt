@@ -35,14 +35,16 @@ internal inline fun Project.resolveSigningConfig(
     baseDir: File,
     fallback: ApkSigningConfig,
 ): ApkSigningConfig {
-    configs.findByName(name)?.let {
-        return it
+    val path = buildProperty("${prefix}_STORE_FILE").orNull
+    val config = configs.findByName(name)
+        ?: if (path != null) configs.create(name) else return fallback
+    if (path != null) {
+        config.apply {
+            storeFile = baseDir.resolve(path)
+            storePassword = buildProperty("${prefix}_STORE_PASSWORD").orNull
+            keyAlias = buildProperty("${prefix}_KEY_ALIAS").orNull
+            keyPassword = buildProperty("${prefix}_KEY_PASSWORD").orNull
+        }
     }
-    val path = buildProperty("${prefix}_STORE_FILE").orNull ?: return fallback
-    return configs.create(name).apply {
-        storeFile = baseDir.resolve(path)
-        storePassword = buildProperty("${prefix}_STORE_PASSWORD").orNull
-        keyAlias = buildProperty("${prefix}_KEY_ALIAS").orNull
-        keyPassword = buildProperty("${prefix}_KEY_PASSWORD").orNull
-    }
+    return config
 }
