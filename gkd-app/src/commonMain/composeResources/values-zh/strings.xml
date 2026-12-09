@@ -794,7 +794,7 @@
     <string name="snapshot_upload_changed">快照已更改，链接未写入；请重新上传</string>
     <string name="snapshot_generate_link">生成链接</string>
     <string name="snapshot_generate_links_confirmation">将为选中的 %1$s 条快照生成链接</string>
-    <string name="snapshot_upload_privacy_warning">生成链接会将快照的截图和快照数据上传至 GitHub。请确认内容不含隐私信息；截图有敏感内容可先替换</string>
+    <string name="snapshot_upload_privacy_warning">将快照截图和数据上传至你的 GitHub 私有仓库，只有获得该仓库访问权限的账号才能查看。请确认内容不含隐私信息；截图有敏感内容可先替换</string>
     <string name="snapshot_view_app">按应用</string>
     <string name="snapshot_view_switch_to_app">切换为按应用分组</string>
     <string name="snapshot_view_switch_to_time">切换为按时间分组</string>
