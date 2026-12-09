@@ -794,7 +794,7 @@
     <string name="snapshot_upload_changed">Snapshot changed; link was not saved. Upload again.</string>
     <string name="snapshot_generate_link">Generate link</string>
     <string name="snapshot_generate_links_confirmation">Generate links for %1$s selected snapshots</string>
-    <string name="snapshot_upload_privacy_warning">Generating links uploads screenshots and snapshot data to GitHub. Check that they contain no private information. Replace screenshots with sensitive content first.</string>
+    <string name="snapshot_upload_privacy_warning">Uploads snapshot screenshots and data to your private GitHub repository. Only accounts with repository access can view them. Check for private information and replace sensitive screenshots first.</string>
     <string name="snapshot_view_app">By app</string>
     <string name="snapshot_view_switch_to_app">Group by app</string>
     <string name="snapshot_view_switch_to_time">Group by time</string>
