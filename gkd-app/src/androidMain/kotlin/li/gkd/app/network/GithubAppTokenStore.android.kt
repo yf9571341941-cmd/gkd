@@ -60,6 +60,8 @@ actual object GithubAppTokenStore {
 
     actual suspend fun clear() = withContext(Dispatchers.IO) {
         tokenFile().delete()
+        val store = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
+        if (store.containsAlias(KEY_ALIAS)) store.deleteEntry(KEY_ALIAS)
         Unit
     }
 
