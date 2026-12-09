@@ -4,11 +4,10 @@ import io.ktor.client.call.body
 import io.ktor.client.request.header
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
+import io.ktor.client.request.forms.FormDataContent
 import io.ktor.http.ContentType
-import io.ktor.http.Headers
 import io.ktor.http.HttpHeaders
 import io.ktor.http.Parameters
-import io.ktor.http.content.FormDataContent
 import kotlinx.coroutines.delay
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -205,6 +204,7 @@ private data class GithubOAuthTokenResponse(
     @SerialName("refresh_token") val refreshToken: String? = null,
     @SerialName("refresh_token_expires_in") val refreshTokenExpiresIn: Int? = null,
     @SerialName("token_type") val tokenType: String? = null,
+    val interval: Int? = null,
     val error: String? = null,
     @SerialName("error_description") val errorDescription: String? = null,
 )
