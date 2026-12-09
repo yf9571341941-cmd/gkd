@@ -57,8 +57,8 @@ fun PageExclusionManagerPage() {
                             onClick = {
                                 vm.scope.launchUi {
                                     runCatching { vm.restoreAll(visible) }
-                                        .onSuccess { ToastUtils.show("已处理筛选结果中的 ${visible.size} 条记录") }
-                                        .onFailure { ToastUtils.show("恢复中断：${it.message ?: "配置已变化"}") }
+                                        .onSuccess { ToastUtils.show("恢复成功 ${it.restored} 条，失败 ${it.failed} 条") }
+                                        .onFailure { ToastUtils.show("恢复失败：${it.message ?: "未知错误"}") }
                                 }
                             },
                         ) { Text("恢复筛选结果") }
@@ -67,8 +67,8 @@ fun PageExclusionManagerPage() {
                             onClick = {
                                 vm.scope.launchUi {
                                     runCatching { vm.restoreAll(records) }
-                                        .onSuccess { ToastUtils.show("已处理全部 ${records.size} 条记录") }
-                                        .onFailure { ToastUtils.show("恢复中断：${it.message ?: "配置已变化"}") }
+                                        .onSuccess { ToastUtils.show("恢复成功 ${it.restored} 条，失败 ${it.failed} 条") }
+                                        .onFailure { ToastUtils.show("恢复失败：${it.message ?: "未知错误"}") }
                                 }
                             },
                         ) { Text("全部恢复") }
