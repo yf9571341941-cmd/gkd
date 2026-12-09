@@ -75,8 +75,8 @@ class GithubSnapshotUploadService(
     }
 
     private companion object {
-        const val PRIVATE_OWNER = "yf9571341941-cmd"
-        const val PRIVATE_REPOSITORY = "GKD-Snapshot-Private"
+        const val PRIVATE_OWNER = GithubAppConfig.PRIVATE_OWNER
+        const val PRIVATE_REPOSITORY = GithubAppConfig.PRIVATE_SNAPSHOT_REPOSITORY
         const val MAX_ARCHIVE_BYTES = 90 * 1024 * 1024
     }
 }
