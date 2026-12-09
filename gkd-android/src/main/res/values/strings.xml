@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">GKD</string>
+    <string name="app_name">GKD Enhanced</string>
     <string name="companion_a11y_label">GKD companion service (do not enable manually)</string>
     <string name="companion_a11y_desc">Managed automatically by GKD. Do not enable manually.\n\nHelps automation work in some apps and keeps GKD running in the background.\n\nAccessibility capabilities are disabled; only the service remains running, with minimal overhead. Some apps may still detect accessibility as enabled.</string>
     <string name="privileged_a11y_label">GKD touch optimization (do not enable manually)</string>
