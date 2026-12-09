@@ -15,7 +15,6 @@ import li.gkd.app.ui.MainViewModel
 import li.gkd.app.ui.component.DialogRequests
 import li.gkd.app.ui.platform.UiHost
 import li.gkd.app.ui.share.launchUi
-import li.gkd.app.ui.upload.createSnapshotUploadItem
 import li.gkd.app.util.ToastUtils
 import li.gkd.db.Snapshot
 import org.jetbrains.compose.resources.getString
@@ -168,7 +167,7 @@ fun UiHost.snapshotActions(
         platform = snapshotPlatformActions(),
         scope = mainVm.scope,
         dialogs = mainVm.dialogRequests,
-        startUpload = { mainVm.githubUpload.startTask(createSnapshotUploadItem(it, it.appId)) },
+        startUpload = { mainVm.githubAppSnapshotUpload.startTask(it) },
         fileScope = vm.scope,
         onReplaced = onReplaced,
         onBeforeDelete = beforeDelete,
