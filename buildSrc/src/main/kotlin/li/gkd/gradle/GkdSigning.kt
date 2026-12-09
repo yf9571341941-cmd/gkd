@@ -6,6 +6,7 @@ import org.gradle.api.NamedDomainObjectContainer
 import org.gradle.api.Project
 
 // Keep the result independent of AGP's runtime classloader as well.
+// Apply environment-provided signing values even when a config already exists.
 class GkdSigningConfigs<T>(val gkd: T, val play: T)
 
 // Inline keeps AGP type access in the caller's plugin classloader.
