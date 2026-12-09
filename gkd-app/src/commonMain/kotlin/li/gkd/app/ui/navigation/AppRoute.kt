@@ -83,6 +83,8 @@ data class ActionLogRoute(
 
 @Serializable data object AdvancedPageRoute : AppRoute
 
+@Serializable data object PageExclusionManagerRoute : AppRoute
+
 @Serializable data object DebugSettingsRoute : AppRoute
 
 @Serializable data object InterfaceSettingsRoute : AppRoute

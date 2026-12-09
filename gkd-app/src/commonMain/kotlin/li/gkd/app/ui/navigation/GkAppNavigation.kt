@@ -33,6 +33,7 @@ import li.gkd.app.ui.subscription.ActionLogPage
 import li.gkd.app.ui.subscription.AppConfigPage
 import li.gkd.app.ui.subscription.CategoryEditorPage
 import li.gkd.app.ui.subscription.RuleExcludeEditorPage
+import li.gkd.app.ui.subscription.PageExclusionManagerPage
 import li.gkd.app.ui.subscription.SubsAppGroupListPage
 import li.gkd.app.ui.subscription.SubsAppListPage
 import li.gkd.app.ui.subscription.SubsCategoryGroupPage
@@ -60,6 +61,7 @@ fun GkAppNavigation() {
                 is SubsCategoryRoute -> SubsCategoryPage(route)
                 is SubsCategoryGroupRoute -> SubsCategoryGroupPage(route)
                 is RuleExcludeEditorRoute -> RuleExcludeEditorPage(route)
+                PageExclusionManagerRoute -> PageExclusionManagerPage()
                 is AppConfigRoute -> AppConfigPage(route)
                 is ActionLogRoute -> ActionLogPage(route)
                 is UpsertRuleGroupRoute -> UpsertRuleGroupPage(route)
