@@ -65,7 +65,7 @@ class GithubSnapshotUploadService(
                     sha = body.content?.sha,
                 )
             }
-            HttpStatusCode.Unauthorized -> error("GitHub 登录已失效，请重新授权")
+            HttpStatusCode.Unauthorized -> throw GithubSnapshotUnauthorizedException()
             HttpStatusCode.Forbidden -> error("GitHub App 未获得私有快照仓库的 Contents 写入权限")
             HttpStatusCode.NotFound -> error("无法访问私有快照仓库，请检查 GitHub App 安装范围")
             HttpStatusCode.Conflict -> error("同名快照已存在；为避免覆盖，上传已停止")
@@ -104,3 +104,5 @@ private data class GithubUploadedContent(
     val sha: String? = null,
     @SerialName("html_url") val htmlUrl: String? = null,
 )
+
+class GithubSnapshotUnauthorizedException : Exception("GitHub 登录已失效")
