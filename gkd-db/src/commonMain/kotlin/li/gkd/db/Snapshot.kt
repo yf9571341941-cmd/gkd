@@ -22,6 +22,9 @@ data class Snapshot(
     @ColumnInfo(name = "screen_width") override val screenWidth: Int,
     @ColumnInfo(name = "is_landscape") override val isLandscape: Boolean,
     @ColumnInfo(name = "github_asset_id") val githubAssetId: Int? = null,
+    @ColumnInfo(name = "github_repo_path") val githubRepoPath: String? = null,
+    @ColumnInfo(name = "github_repo_sha") val githubRepoSha: String? = null,
+    @ColumnInfo(name = "github_repo_html_url") val githubRepoHtmlUrl: String? = null,
 ) : BaseSnapshot {
     @Dao
     interface SnapshotDao {
@@ -40,6 +43,33 @@ data class Snapshot(
             "UPDATE snapshot SET github_asset_id=:assetId WHERE id=:id AND github_asset_id IS NULL",
         )
         suspend fun markUploadedIfPending(id: Long, assetId: Int): Int
+
+        @Query(
+            """
+            UPDATE snapshot
+            SET github_repo_path=:path,
+                github_repo_sha=:sha,
+                github_repo_html_url=:htmlUrl
+            WHERE id=:id
+            """,
+        )
+        suspend fun markPrivateRepoUploaded(
+            id: Long,
+            path: String,
+            sha: String?,
+            htmlUrl: String?,
+        ): Int
+
+        @Query(
+            """
+            UPDATE snapshot
+            SET github_repo_path=null,
+                github_repo_sha=null,
+                github_repo_html_url=null
+            WHERE id=:id
+            """,
+        )
+        suspend fun clearPrivateRepoUpload(id: Long): Int
 
         @Query("SELECT COUNT(*) FROM snapshot") fun count(): Flow<Int>
     }
