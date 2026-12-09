@@ -102,7 +102,6 @@ import li.gkd.app.ui.platform.LocalUiHost
 import li.gkd.app.ui.share.ListPlaceholder
 import li.gkd.app.ui.share.launchUi
 import li.gkd.app.ui.style.scaffoldPadding
-import li.gkd.app.ui.upload.createSnapshotUploadItem
 import li.gkd.app.util.ToastUtils
 import li.gkd.db.Snapshot
 import org.jetbrains.compose.resources.getString
@@ -113,13 +112,9 @@ fun SnapshotPage() {
     val host = LocalUiHost.current
     val mainVm = MainViewModel.requireCurrent()
     val imageLoader = appImageLoader()
+    mainVm.githubAppSnapshotUpload.Render()
     fun uploadSnapshots(snapshots: List<Snapshot>, onFinished: () -> Unit) =
-        mainVm.githubUpload.startBatchTask(
-            snapshots.map {
-                createSnapshotUploadItem(it, it.appId + " · " + it.date)
-            },
-            onFinished,
-        )
+        mainVm.githubAppSnapshotUpload.startBatchTask(snapshots, onFinished)
     val vm = viewModel { SnapshotViewModel() }
     val shareProgress by vm.shareProgress.collectAsStateWithLifecycle()
 
@@ -151,11 +146,11 @@ fun SnapshotPage() {
     val allIds = remember(snapshots) { snapshots.mapTo(mutableSetOf()) { it.id } }
     val selectedIds = selectionSnapshot.selectedKeys intersect allIds
     val selectedSnapshots = displayedSnapshots.filter { it.id in selectedIds }
-    val hasUnlinkedSnapshots = remember(snapshots) { snapshots.any { it.githubAssetId == null } }
-    val pendingUploads = selectedSnapshots.filter { it.githubAssetId == null }
+    val hasUnlinkedSnapshots = remember(snapshots) { snapshots.any { it.githubAssetId == null && it.githubRepoPath == null } }
+    val pendingUploads = selectedSnapshots.filter { it.githubAssetId == null && it.githubRepoPath == null }
     fun showLinks(targets: List<Snapshot>) {
         val links = targets.mapNotNull { snapshot ->
-            snapshot.githubAssetId?.let { AppLinks.snapshot(it) }
+            snapshot.githubRepoHtmlUrl ?: snapshot.githubAssetId?.let { AppLinks.snapshot(it) }
         }
         if (links.isNotEmpty()) mainVm.textDialog.showText(links.joinToString("\n"))
     }
@@ -335,7 +330,7 @@ fun SnapshotPage() {
                                 onClick = {
                                     val targets = selectedSnapshots
                                     val targetIds = targets.map { it.id }
-                                    val pending = targets.filter { it.githubAssetId == null }
+                                    val pending = targets.filter { it.githubAssetId == null && it.githubRepoPath == null }
                                     if (pending.isEmpty()) {
                                         showLinks(targets)
                                     } else {
