@@ -13,7 +13,7 @@ import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import li.gkd.app.storage.appStorage
+import li.gkd.app.app
 
 actual object GithubAppTokenStore {
     private const val KEY_ALIAS = "gkd.github.app.oauth.v1"
@@ -63,7 +63,7 @@ actual object GithubAppTokenStore {
         Unit
     }
 
-    private fun tokenFile(): File = appStorage().privateStore.resolve(TOKEN_FILE)
+    private fun tokenFile(): File = app.noBackupFilesDir.resolve(TOKEN_FILE)
 
     private fun secretKey(): SecretKey {
         val store = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
