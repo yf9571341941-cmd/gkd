@@ -60,6 +60,7 @@ class GithubAppSnapshotUploadState(
 ) {
     private val dialog = MutableStateFlow<GithubAppSnapshotUploadDialog?>(null)
     private var uploadJob: Job? = null
+    private var finishedCallback: (() -> Unit)? = null
 
     fun startTask(snapshot: Snapshot): Boolean = start(listOf(snapshot))
 
@@ -71,19 +72,26 @@ class GithubAppSnapshotUploadState(
         onFinished: (() -> Unit)? = null,
     ): Boolean {
         if (snapshots.isEmpty() || uploadJob?.isActive == true || dialog.value != null) return false
+        finishedCallback = onFinished
         uploadJob = scope.launch {
             val links = mutableListOf<String>()
             val failures = mutableListOf<Pair<String, String>>()
             try {
                 val deviceFlow = GithubAppDeviceFlow()
-                var token = GithubAppTokenStore.load()
-                if (token == null) {
+                val storedToken = GithubAppTokenStore.load()
+                var token: GithubUserToken
+                if (storedToken == null) {
                     val authorization = deviceFlow.requestDeviceCode()
-                    dialog.value = GithubAppSnapshotUploadDialog.Authorizing(authorization, authorization.pollingIntervalSeconds)
+                    dialog.value = GithubAppSnapshotUploadDialog.Authorizing(
+                        authorization,
+                        authorization.pollingIntervalSeconds,
+                    )
                     token = deviceFlow.awaitUserAuthorization(authorization) { interval ->
                         dialog.value = GithubAppSnapshotUploadDialog.Authorizing(authorization, interval)
                     }
                     GithubAppTokenStore.save(token)
+                } else {
+                    token = storedToken
                 }
 
                 val service = GithubSnapshotUploadService()
@@ -142,7 +150,12 @@ class GithubAppSnapshotUploadState(
     }
 
     private fun close() {
+        val completed = dialog.value is GithubAppSnapshotUploadDialog.Finished
         dialog.value = null
+        if (completed) {
+            finishedCallback?.invoke()
+            finishedCallback = null
+        }
     }
 
     @Composable
